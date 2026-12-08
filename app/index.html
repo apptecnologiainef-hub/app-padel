@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nivela · Pádel y tenis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: club deportivo, directo y enérgico
+   IDEA: la pista vista desde arriba: líneas blancas sobre azul pista
+   COLOUR: azul pista dominante, blanco, acento lima de pelota
+   TYPE: Archivo para títulos, Inter para texto
+   LAYOUT: cabecera de marca, pestañas, una columna de tarjetas */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3f6fb,#0b1424);--card:light-dark(#fff,#13203a);--ink:light-dark(#0e1a2e,#e8eef8);
+  --muted:light-dark(#5a6a82,#93a3bd);--line:light-dark(#dbe3ef,#24365a);--court:#1f4fb8;--court2:#163c8f;
+  --ball:#c9f03c;--ok:light-dark(#1d7a46,#5fd08f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+button,input,select{font:inherit;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(160deg,var(--court),var(--court2));color:#fff;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:14px;border:2px solid rgba(255,255,255,.28);border-radius:4px;pointer-events:none}
+header::before{content:"";position:absolute;left:50%;top:14px;bottom:14px;border-left:2px solid rgba(255,255,255,.28)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 16px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px}
+.ball{width:26px;height:26px;border-radius:50%;background:var(--ball);box-shadow:inset -4px -4px 0 rgba(0,0,0,.12)}
+.brand h1{font-size:28px;font-weight:800;letter-spacing:.5px}
+.brand small{opacity:.8;font-size:13px}
+.me{display:flex;gap:8px;align-items:center;font-size:14px}
+nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav button{border:0;background:none;color:var(--muted);padding:14px 12px;cursor:pointer;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;min-height:48px}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--court)}
+main{padding:20px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.card h2{font-size:22px;margin-bottom:10px}.card h3{font-size:17px;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label{display:grid;gap:4px;font-size:14px;color:var(--muted);flex:1 1 180px}
+input,select{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.btn{border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600;background:var(--court);color:#fff}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.lime{background:var(--ball);color:#132000}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.muted{color:var(--muted);font-size:14px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin-right:4px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{min-width:84px}
+.slots button[aria-pressed=true]{background:var(--ball);color:#132000}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:20;max-width:90vw}
+.err{color:var(--bad)}.ok{color:var(--ok)}
+.auth{max-width:420px;margin:30px auto}
+.side{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:8px 0}
+.side div:last-child{text-align:right}
+.vs{font-family:Archivo;font-weight:800;color:var(--muted)}
+</style>
+<header><div class="hd wrap">
+  <div class="brand"><span class="ball" aria-hidden="true"></span><div><h1>NIVELA</h1><small>Pádel y tenis · ligas y ranking</small></div></div>
+  <div class="me" id="me"></div>
+</div></header>
+<nav id="nav" hidden><div class="wrap" role="tablist">
+  <button role="tab" data-tab="inicio">Inicio</button>
+  <button role="tab" data-tab="reservar">Reservar pista</button>
+  <button role="tab" data-tab="partidos">Partidos</button>
+  <button role="tab" data-tab="ligas">Ligas</button>
+  <button role="tab" data-tab="ranking">Ranking</button>
+  <button role="tab" data-tab="perfil">Perfil</button>
+</div></nav>
+<main><div class="wrap" id="view"><p class="muted">Cargando…</p></div></main>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+/* ===== Conexión con Supabase (la clave publicable puede ir en el navegador: los permisos los controla RLS) ===== */
+const SUPABASE_URL = "https://fpxllqiqkwaxxykhinqy.supabase.co";
+const SUPABASE_KEY = "sb_publishable_SXhjcewK-KK9pmSBWddrew_6VbFUMhK";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const DUR = {padel:90, tenis:60};
+const PLAZAS = {padel:4, tenis:2};
+const DEP = {padel:"Pádel", tenis:"Tenis"};
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const toMin = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+const toHora = m => `${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const fFecha = f => new Date(f+"T12:00:00").toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short"});
+const nom = u => u ? `${u.nombre} ${u.apellidos}` : "—";
+
+let S = { session:null, yo:null, tab:"inicio", dep:"padel", res:{} };
+
+function toast(t, bad){ const el=$("toast"); el.textContent=t; el.classList.toggle("err",!!bad); el.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>el.hidden=true,3500); }
+async function q(p){ const {data,error} = await p; if(error){ toast("Error: "+error.message, true); throw error; } return data; }
+
+/* ===== Sesión ===== */
+async function arrancar(){
+  const {data:{session}} = await sb.auth.getSession();
+  S.session = session;
+  sb.auth.onAuthStateChange((_e, s) => { const cambio = !!s !== !!S.session; S.session = s; if(cambio) entrar(); });
+  entrar();
+}
+async function entrar(){
+  if(!S.session){ S.yo=null; $("nav").hidden=true; $("me").innerHTML=""; return pintarAuth(); }
+  const filas = await q(sb.from("usuario").select("*").eq("auth_id", S.session.user.id));
+  S.yo = filas[0] || null;
+  $("me").innerHTML = `<span>${esc(S.yo ? S.yo.nombre : S.session.user.email)}</span><button class="btn alt" id="salir" style="color:#fff;border-color:rgba(255,255,255,.5)">Salir</button>`;
+  $("salir").onclick = () => sb.auth.signOut();
+  if(!S.yo){ $("nav").hidden=true; return pintarFicha(); }
+  $("nav").hidden=false; ir(S.tab);
+}
+function pintarAuth(modo="entrar"){
+  $("view").innerHTML = `<div class="card auth"><h2>${modo==="entrar"?"Entrar":"Crear cuenta"}</h2>
+    <form id="fa" class="row" style="display:grid">
+      <label>Email<input type="email" id="ae" required autocomplete="email"></label>
+      <label>Contraseña<input type="password" id="ap" required minlength="6" autocomplete="${modo==="entrar"?"current-password":"new-password"}"></label>
+      <button class="btn">${modo==="entrar"?"Entrar":"Crear cuenta"}</button>
+      <p class="muted" id="am"></p>
+      <button type="button" class="btn alt" id="sw">${modo==="entrar"?"¿No tienes cuenta? Créala":"¿Ya tienes cuenta? Entra"}</button>
+    </form></div>`;
+  $("sw").onclick = () => pintarAuth(modo==="entrar"?"crear":"entrar");
+  $("fa").onsubmit = async e => {
+    e.preventDefault(); const email=$("ae").value.trim(), password=$("ap").value;
+    const r = modo==="entrar" ? await sb.auth.signInWithPassword({email,password})
+      : await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+    if(r.error) return $("am").innerHTML = `<span class="err">${esc(r.error.message)}</span>`;
+    if(modo==="crear" && !r.data.session) $("am").innerHTML = `<span class="ok">Te hemos enviado un email para confirmar la cuenta. Ábrelo y vuelve aquí.</span>`;
+  };
+}
+function pintarFicha(){
+  $("view").innerHTML = `<div class="card auth"><h2>Completa tu ficha</h2><p class="muted">Solo una vez. Así te verán los demás jugadores.</p>
+    <form id="ff" style="display:grid;gap:10px">
+      <label>Nombre<input id="fn" required></label><label>Apellidos<input id="fap" required></label>
+      <label>Teléfono<input id="ft" type="tel"></label><label>Fecha de nacimiento<input id="fd" type="date"></label>
+      <label>Género<select id="fg"><option value="">Prefiero no decirlo</option><option>Femenino</option><option>Masculino</option><option>Otro</option></select></label>
+      <button class="btn">Guardar</button></form></div>`;
+  $("ff").onsubmit = async e => { e.preventDefault();
+    await q(sb.from("usuario").insert({nombre:$("fn").value.trim(),apellidos:$("fap").value.trim(),email:S.session.user.email,
+      telefono:$("ft").value||null,fecha_nacimiento:$("fd").value||null,genero:$("fg").value||null}));
+    toast("Ficha guardada"); entrar(); };
+}
+
+/* ===== Navegación ===== */
+document.querySelectorAll("nav [data-tab]").forEach(b => b.onclick = () => ir(b.dataset.tab));
+function ir(t){
+  S.tab=t; document.querySelectorAll("nav [data-tab]").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===t));
+  $("view").innerHTML = `<p class="muted">Cargando…</p>`;
+  ({inicio, reservar, partidos, ligas, ranking, perfil})[t]().catch(e=>{ $("view").innerHTML=`<p class="err">${esc(e.message||e)}</p>`; });
+}
+const selDep = () => `<label style="flex:0 1 160px">Deporte<select id="dep">${Object.entries(DEP).map(([k,v])=>`<option value="${k}"${k===S.dep?" selected":""}>${v}</option>`).join("")}</select></label>`;
+const bindDep = fn => { $("dep").onchange = e => { S.dep=e.target.value; fn(); }; };
+
+/* ===== Partidos (reserva + partido fusionados) ===== */
+const SEL_PARTIDO = "*, pista(nombre,deporte,club(nombre)), juega(id_usuario,lado,usuario(nombre,apellidos))";
+function ganador(res){
+  if(!res) return null; let a=0,b=0;
+  for(const s of res.match(/\d+\s*-\s*\d+/g)||[]){ const [x,y]=s.split("-").map(n=>+n); if(x>y)a++; else if(y>x)b++; }
+  return a===b ? null : (a>b?"A":"B");
+}
+function tarjetaPartido(p){
+  const lado = L => p.juega.filter(j=>j.lado===L).map(j=>esc(nom(j.usuario))).join("<br>") || `<span class="muted">Hueco libre</span>`;
+  const soy = p.juega.find(j=>j.id_usuario===S.yo.id_usuario);
+  const libres = PLAZAS[p.pista.deporte] - p.juega.length;
+  const porLado = PLAZAS[p.pista.deporte]/2;
+  const cuenta = L => p.juega.filter(j=>j.lado===L).length;
+  let acc = "";
+  if(!soy && libres>0) acc += ["A","B"].filter(L=>cuenta(L)<porLado).map(L=>`<button class="btn lime" data-unir="${p.id_partido}" data-lado="${L}">Unirme al lado ${L}</button>`).join(" ");
+  if(soy && !p.resultado) acc += ` <button class="btn" data-res="${p.id_partido}">Apuntar resultado</button>`;
+  if(soy && p.id_usuario!==S.yo.id_usuario) acc += ` <button class="btn alt" data-salir="${p.id_partido}">Salirme</button>`;
+  if(p.id_usuario===S.yo.id_usuario && !p.resultado) acc += ` <button class="btn alt" data-anular="${p.id_reserva}">Anular reserva</button>`;
+  const g = ganador(p.resultado);
+  return `<div class="card"><h3>${fFecha(p.fecha)} · ${esc(p.hora_inicio.slice(0,5))}–${esc(p.hora_fin.slice(0,5))}</h3>
+    <p class="muted"><span class="pill">${DEP[p.pista.deporte]}</span><span class="pill">${esc(p.tipo||"Abierto")}</span>${esc(p.pista.club.nombre)} · ${esc(p.pista.nombre)}${p.nivel_min!=null?` · nivel ${esc(p.nivel_min)}–${esc(p.nivel_max)}`:""}</p>
+    <div class="side"><div>${lado("A")}</div><div class="vs">VS</div><div>${lado("B")}</div></div>
+    ${p.resultado?`<p><b>Resultado:</b> ${esc(p.resultado)}${g?` · gana el lado ${g}`:""}</p>`:""}
+    <div class="row">${acc}</div><div id="rf${p.id_partido}"></div></div>`;
+}
+function bindPartidos(recargar){
+  document.querySelectorAll("[data-unir]").forEach(b=>b.onclick=async()=>{
+    await q(sb.from("juega").insert({id_partido:+b.dataset.unir,id_usuario:S.yo.id_usuario,lado:b.dataset.lado})); toast("Te has unido al partido"); recargar(); });
+  document.querySelectorAll("[data-salir]").forEach(b=>b.onclick=async()=>{
+    await q(sb.from("juega").delete().match({id_partido:+b.dataset.salir,id_usuario:S.yo.id_usuario})); toast("Has salido del partido"); recargar(); });
+  document.querySelectorAll("[data-anular]").forEach(b=>b.onclick=async()=>{
+    if(b.dataset.ok!=="1"){ b.dataset.ok="1"; b.textContent="¿Seguro? Pulsa otra vez"; return; }
+    await q(sb.from("reserva").delete().eq("id_reserva",+b.dataset.anular)); toast("Reserva anulada"); recargar(); });
+  document.querySelectorAll("[data-res]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.res; $("rf"+id).innerHTML=`<form class="row" id="frm${id}" style="margin-top:10px">
+      <label>Resultado (juegos del lado A primero)<input id="rv${id}" placeholder="6-4 3-6 6-2" required pattern="\\s*\\d+\\s*-\\s*\\d+(\\s+\\d+\\s*-\\s*\\d+)*\\s*"></label>
+      <button class="btn">Guardar</button></form>`;
+    $("frm"+id).onsubmit=async e=>{ e.preventDefault();
+      await q(sb.from("reserva").update({resultado:$("rv"+id).value.trim().replace(/\s+/g," "),estado:"jugado"}).eq("id_partido",+id));
+      toast("Resultado guardado"); recargar(); };
+  });
+}
+
+async function inicio(){
+  const mios = await q(sb.from("juega").select("id_partido").eq("id_usuario",S.yo.id_usuario));
+  const ids = mios.map(m=>m.id_partido);
+  const prox = ids.length ? await q(sb.from("reserva").select(SEL_PARTIDO).in("id_partido",ids).gte("fecha",hoy()).order("fecha").order("hora_inicio")) : [];
+  const ligasMias = await q(sb.from("participa").select("liga(nombre,club(nombre))").eq("id_usuario",S.yo.id_usuario));
+  $("view").innerHTML = `<div class="card"><h2>Hola, ${esc(S.yo.nombre)}</h2>
+    <p class="muted">${prox.length?`Tienes ${prox.length} partido${prox.length>1?"s":""} por jugar.`:"No tienes partidos próximos."} ${ligasMias.length?`Estás en ${ligasMias.map(l=>esc(l.liga.nombre)).join(", ")}.`:"Todavía no estás en ninguna liga."}</p>
+    <div class="row"><button class="btn lime" id="go-res">Reservar pista</button><button class="btn alt" id="go-par">Buscar partido abierto</button></div></div>
+    <h2 style="margin:18px 0 10px">Mis próximos partidos</h2>${prox.map(tarjetaPartido).join("")||`<p class="muted">Reserva una pista o únete a un partido abierto.</p>`}`;
+  $("go-res").onclick=()=>ir("reservar"); $("go-par").onclick=()=>ir("partidos");
+  bindPartidos(inicio);
+}
+
+async function reservar(){
+  const R = S.res; R.fecha ||= hoy();
+  const pistas = await q(sb.from("pista").select("*, club(nombre)").eq("deporte",S.dep).order("id_club").order("nombre"));
+  if(!pistas.find(p=>p.id_pista===R.pista)) R.pista = pistas[0]?.id_pista; R.hora=null;
+  const pista = pistas.find(p=>p.id_pista===R.pista);
+  const ocup = pista ? await q(sb.from("reserva").select("hora_inicio,hora_fin").eq("id_pista",R.pista).eq("fecha",R.fecha)) : [];
+  const dur = DUR[S.dep], ahora = new Date(), esHoy = R.fecha===hoy(), slots=[];
+  for(let m=9*60; m+dur<=22*60+30; m+=dur){
+    const libre = !ocup.some(o=>toMin(o.hora_inicio)<m+dur && toMin(o.hora_fin)>m) && !(esHoy && m <= ahora.getHours()*60+ahora.getMinutes());
+    slots.push({m,libre});
+  }
+  const ligasMias = await q(sb.from("participa").select("liga(id_liga,nombre)").eq("id_usuario",S.yo.id_usuario));
+  const divMias = await q(sb.from("compite").select("division(id_division,nombre,deporte)").eq("id_usuario",S.yo.id_usuario));
+  const ambitos = [["Abierto","Partido abierto"], ...divMias.filter(d=>d.division.deporte===S.dep).map(d=>["División "+d.division.nombre,"Mi división: "+d.division.nombre]), ...ligasMias.map(l=>["Liga: "+l.liga.nombre,"Liga: "+l.liga.nombre])];
+  $("view").innerHTML = `<div class="card"><h2>Reservar pista</h2>
+    <div class="row">${selDep()}
+      <label>Pista<select id="rp">${pistas.map(p=>`<option value="${p.id_pista}"${p.id_pista===R.pista?" selected":""}>${esc(p.club.nombre)} · ${esc(p.nombre)} (${esc(p.superficie||"")}, ${esc(p.precio_por_hora)} €/h)</option>`).join("")}</select></label>
+      <label style="flex:0 1 180px">Fecha<input type="date" id="rf" value="${R.fecha}" min="${hoy()}"></label></div>
+    <h3 style="margin-top:16px">Turnos de ${dur} minutos</h3>
+    <div class="slots">${slots.map(s=>`<button class="btn alt" data-h="${s.m}"${s.libre?"":" disabled"} aria-pressed="false">${toHora(s.m)}</button>`).join("")}</div>
+    <div class="row" style="margin-top:16px">
+      <label>Este partido cuenta para<select id="ra">${ambitos.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("")}</select></label>
+      <label style="flex:0 1 110px">Nivel mín.<input id="rn1" type="number" step="0.5" min="0" max="7" value="1"></label>
+      <label style="flex:0 1 110px">Nivel máx.<input id="rn2" type="number" step="0.5" min="0" max="7" value="7"></label>
+      <button class="btn lime" id="rc" disabled>Elige un turno</button></div>
+    ${pista?"":`<p class="muted">No hay pistas de ${DEP[S.dep].toLowerCase()} todavía.</p>`}</div>`;
+  bindDep(reservar);
+  $("rp").onchange=e=>{R.pista=+e.target.value;reservar();};
+  $("rf").onchange=e=>{R.fecha=e.target.value||hoy();reservar();};
+  document.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("[data-h]").forEach(x=>x.setAttribute("aria-pressed",x===b)); R.hora=+b.dataset.h;
+    $("rc").disabled=false; $("rc").textContent=`Reservar ${toHora(R.hora)} · ${(pista.precio_por_hora*dur/60).toFixed(2)} €`; });
+  $("rc").onclick=async()=>{
+    $("rc").disabled=true;
+    const ini=toHora(R.hora), fin=toHora(R.hora+dur);
+    const [nueva] = await q(sb.from("reserva").insert({fecha:R.fecha,hora_inicio:ini,hora_fin:fin,precio:+(pista.precio_por_hora*dur/60).toFixed(2),
+      estado:"confirmada",tipo:$("ra").value,fecha_hora:new Date(`${R.fecha}T${ini}`).toISOString(),
+      nivel_min:+$("rn1").value,nivel_max:+$("rn2").value,id_usuario:S.yo.id_usuario,id_pista:R.pista}).select("id_partido"));
+    await q(sb.from("juega").insert({id_partido:nueva.id_partido,id_usuario:S.yo.id_usuario,lado:"A"}));
+    toast("¡Pista reservada! Ya aparece en Partidos para que se unan otros."); S.res={}; ir("inicio");
+  };
+}
+
+async function partidos(){
+  const lista = await q(sb.from("reserva").select(SEL_PARTIDO).gte("fecha",hoy()).order("fecha").order("hora_inicio"));
+  const delDep = lista.filter(p=>p.pista.deporte===S.dep);
+  const abiertos = delDep.filter(p=>p.juega.length<PLAZAS[S.dep]), completos = delDep.filter(p=>p.juega.length>=PLAZAS[S.dep]);
+  const pasados = (await q(sb.from("reserva").select(SEL_PARTIDO).lt("fecha",hoy()).order("fecha",{ascending:false}).limit(20))).filter(p=>p.pista.deporte===S.dep);
+  $("view").innerHTML = `<div class="card"><div class="row">${selDep()}</div></div>
+    <h2 style="margin:6px 0 10px">Con plazas libres</h2>${abiertos.map(tarjetaPartido).join("")||`<p class="muted">No hay partidos abiertos. Reserva tú uno.</p>`}
+    <h2 style="margin:18px 0 10px">Completos</h2>${completos.map(tarjetaPartido).join("")||`<p class="muted">Ninguno.</p>`}
+    <h2 style="margin:18px 0 10px">Jugados</h2>${pasados.map(tarjetaPartido).join("")||`<p class="muted">Todavía no hay partidos jugados.</p>`}`;
+  bindDep(partidos); bindPartidos(partidos);
+}
+
+async function ligas(){
+  const ls = await q(sb.from("liga").select("*, club(nombre), participa(id_usuario,usuario(nombre,apellidos)), liga_temporada(temporada(nombre,fecha_inicio,fecha_fin,precio,puntos_victoria))").order("nombre"));
+  const divs = await q(sb.from("division").select("*, compite(id_usuario,fecha_inicio,usuario(nombre,apellidos))").eq("deporte",S.dep).order("orden"));
+  const enDiv = divs.find(d=>d.compite.some(c=>c.id_usuario===S.yo.id_usuario));
+  $("view").innerHTML = `<h2 style="margin-bottom:10px">Ligas</h2><div class="grid">${ls.map(l=>{
+      const dentro = l.participa.some(p=>p.id_usuario===S.yo.id_usuario), t=l.liga_temporada[0]?.temporada;
+      return `<div class="card"><h3>${esc(l.nombre)}</h3><p class="muted">${esc(l.club.nombre)} · ${esc(l.formato||"")} · ${esc(l.genero||"")} · nivel ${esc(l.nivel_min)}–${esc(l.nivel_max)}</p>
+        ${t?`<p class="muted">${esc(t.nombre)}: ${fFecha(t.fecha_inicio)} – ${fFecha(t.fecha_fin)} · ${esc(t.precio)} € · ${esc(t.puntos_victoria)} puntos por victoria</p>`:""}
+        <p><b>${l.participa.length}</b> inscritos${l.participa.length?": "+l.participa.slice(0,6).map(p=>esc(nom(p.usuario))).join(", ")+(l.participa.length>6?"…":""):""}</p>
+        <button class="btn ${dentro?"alt":"lime"}" data-liga="${l.id_liga}" data-dentro="${dentro}">${dentro?"Darme de baja":"Inscribirme"}</button></div>`}).join("")}</div>
+    <div class="card" style="margin-top:6px"><div class="row" style="justify-content:space-between"><h2>Divisiones</h2>${selDep()}</div>
+    <p class="muted">${enDiv?`Compites en <b>${esc(enDiv.nombre)}</b>.`:"No compites en ninguna división de este deporte. Elige una para empezar."}</p>
+    <table><thead><tr><th>División</th><th class="n">Jugadores</th><th class="n">Suben</th><th class="n">Bajan</th><th></th></tr></thead><tbody>
+    ${divs.map(d=>`<tr><td>${esc(d.nombre)}</td><td class="n">${d.compite.length}</td><td class="n">${esc(d.ascensos)}</td><td class="n">${esc(d.descensos)}</td>
+      <td class="n">${enDiv?(enDiv.id_division===d.id_division?`<button class="btn alt" data-baja="${d.id_division}">Salir</button>`:""):`<button class="btn" data-div="${d.id_division}">Unirme</button>`}</td></tr>`).join("")}
+    </tbody></table></div>`;
+  bindDep(ligas);
+  document.querySelectorAll("[data-liga]").forEach(b=>b.onclick=async()=>{
+    const id=+b.dataset.liga;
+    if(b.dataset.dentro==="true") await q(sb.from("participa").delete().match({id_liga:id,id_usuario:S.yo.id_usuario}));
+    else await q(sb.from("participa").insert({id_liga:id,id_usuario:S.yo.id_usuario}));
+    toast(b.dataset.dentro==="true"?"Te has dado de baja":"¡Inscrito en la liga!"); ligas(); });
+  document.querySelectorAll("[data-div]").forEach(b=>b.onclick=async()=>{
+    const ini=hoy(), d=new Date(); d.setMonth(d.getMonth()+2);
+    await q(sb.from("compite").insert({id_division:+b.dataset.div,id_usuario:S.yo.id_usuario,fecha_inicio:ini,fecha_fin:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}));
+    toast("Ya compites en esta división (periodo de 2 meses)"); ligas(); });
+  document.querySelectorAll("[data-baja]").forEach(b=>b.onclick=async()=>{
+    await q(sb.from("compite").delete().match({id_division:+b.dataset.baja,id_usuario:S.yo.id_usuario})); toast("Has salido de la división"); ligas(); });
+}
+
+async function ranking(){
+  const jugados = await q(sb.from("reserva").select("resultado, pista!inner(deporte), juega(id_usuario,lado,usuario(nombre,apellidos))").not("resultado","is",null).eq("pista.deporte",S.dep));
+  const T = {};
+  for(const p of jugados){ const g=ganador(p.resultado); if(!g) continue;
+    for(const j of p.juega){ const t = T[j.id_usuario] ||= {u:j.usuario,pj:0,pg:0}; t.pj++; if(j.lado===g) t.pg++; } }
+  const filas = Object.entries(T).map(([id,t])=>({...t,id:+id,pts:t.pg*3+(t.pj-t.pg)})).sort((a,b)=>b.pts-a.pts||b.pg-a.pg);
+  $("view").innerHTML = `<div class="card"><div class="row" style="justify-content:space-between"><h2>Ranking</h2>${selDep()}</div>
+    <p class="muted">3 puntos por victoria y 1 por partido jugado. Cuenta todos los partidos con resultado.</p>
+    ${filas.length?`<table><thead><tr><th class="n">#</th><th>Jugador</th><th class="n">PJ</th><th class="n">PG</th><th class="n">Puntos</th></tr></thead><tbody>
+    ${filas.map((f,i)=>`<tr${f.id===S.yo.id_usuario?' style="font-weight:700"':""}><td class="n">${i+1}</td><td>${esc(nom(f.u))}</td><td class="n">${f.pj}</td><td class="n">${f.pg}</td><td class="n">${f.pts}</td></tr>`).join("")}
+    </tbody></table>`:`<p class="muted">Todavía no hay partidos de ${DEP[S.dep].toLowerCase()} con resultado.</p>`}</div>`;
+  bindDep(ranking);
+}
+
+async function perfil(){
+  const perfs = await q(sb.from("perfil_deportivo").select("*").eq("id_usuario",S.yo.id_usuario));
+  const P = perfs.find(p=>p.deporte===S.dep) || {};
+  const u = S.yo;
+  $("view").innerHTML = `<div class="card"><h2>Mis datos</h2><form id="fu" class="row">
+      <label>Nombre<input id="un" value="${esc(u.nombre)}" required></label><label>Apellidos<input id="ua" value="${esc(u.apellidos)}" required></label>
+      <label>Teléfono<input id="ut" value="${esc(u.telefono)}"></label><label>Fecha de nacimiento<input type="date" id="ud" value="${esc(u.fecha_nacimiento)}"></label>
+      <button class="btn">Guardar</button></form><p class="muted">Email: ${esc(u.email)}</p></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h2>Perfil deportivo</h2>${selDep()}</div><form id="fp" class="row">
+      <label style="flex:0 1 140px">Nivel (0–7)<input type="number" id="pn" step="0.5" min="0" max="7" value="${esc(P.nivel??"")}"></label>
+      <label>Posición preferida<select id="pp">${["","Drive","Revés","Indiferente"].map(o=>`<option${o===(P.posicion_preferida||"")?" selected":""}>${o}</option>`).join("")}</select></label>
+      <label>Categoría<select id="pg">${["","Femenino","Masculino","Mixto"].map(o=>`<option${o===(P.genero||"")?" selected":""}>${o}</option>`).join("")}</select></label>
+      <button class="btn">${P.id_perfil?"Guardar":"Crear perfil de "+DEP[S.dep].toLowerCase()}</button></form></div>`;
+  bindDep(perfil);
+  $("fu").onsubmit=async e=>{e.preventDefault();
+    await q(sb.from("usuario").update({nombre:$("un").value.trim(),apellidos:$("ua").value.trim(),telefono:$("ut").value||null,fecha_nacimiento:$("ud").value||null}).eq("id_usuario",u.id_usuario));
+    toast("Datos guardados"); entrar(); };
+  $("fp").onsubmit=async e=>{e.preventDefault();
+    const datos={deporte:S.dep,nivel:$("pn").value===""?null:+$("pn").value,posicion_preferida:$("pp").value||null,genero:$("pg").value||null,id_usuario:u.id_usuario};
+    if(P.id_perfil) await q(sb.from("perfil_deportivo").update(datos).eq("id_perfil",P.id_perfil));
+    else await q(sb.from("perfil_deportivo").insert(datos));
+    toast("Perfil deportivo guardado"); perfil(); };
+}
+
+arrancar();
+}
+</script>
+</body>
+</html>
