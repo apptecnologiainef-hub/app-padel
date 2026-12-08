@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers: publica la carpeta app como web estática
+  "name": "app-padel",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./app",
+    "not_found_handling": "single-page-application"
+  }
+}
