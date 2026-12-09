@@ -78,6 +78,9 @@ tr.yo td{font-weight:700}
 .leyenda span.b::before{background:var(--bad)}
 .leyenda span.nota::before{display:none}
 .tablewrap{overflow-x:auto}
+.ladot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--court);color:#fff;font:800 12px Archivo,sans-serif;margin-right:6px;vertical-align:1px}
+.ladot.b{background:var(--ink);color:var(--bg)}
+.side>div{line-height:2}
 </style>
 <header><div class="hd wrap">
   <div class="brand"><span class="ball" aria-hidden="true"></span><div><h1>NIVELA</h1><small>Pádel y tenis · ligas y ranking</small></div></div>
@@ -215,7 +218,8 @@ function etiquetaTipo(p){
 }
 function tarjetaPartido(p){
   const dep = p.pista.deporte;
-  const lado = L => p.juega.filter(j=>j.lado===L).map(j=>`${esc(nom(j.usuario))}<span class="lvl">${nv(nivelDe(j.usuario,dep))}</span>`).join("<br>") || `<span class="muted">Hueco libre</span>`;
+  const marca = L => `<span class="ladot ${L.toLowerCase()}" title="Lado ${L}">${L}</span>`;
+  const lado = L => p.juega.filter(j=>j.lado===L).map(j=>`${marca(L)}${esc(nom(j.usuario))}<span class="lvl">${nv(nivelDe(j.usuario,dep))}</span>`).join("<br>") || `${marca(L)}<span class="muted">Hueco libre</span>`;
   const soy = p.juega.find(j=>j.id_usuario===S.yo.id_usuario);
   const completo = p.juega.length >= PLAZAS[dep];
   const porLado = PLAZAS[dep]/2;
