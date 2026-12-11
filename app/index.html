@@ -6,94 +6,122 @@
 <title>Nivela · Pádel y tenis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: club deportivo, directo y enérgico
-   IDEA: la pista vista desde arriba: líneas blancas sobre azul pista
-   COLOUR: azul pista dominante, blanco, acento lima de pelota
-   TYPE: Archivo para títulos, Inter para texto
-   LAYOUT: cabecera de marca, pestañas, una columna de tarjetas */
+/* VOICE: club deportivo de alto nivel, elegante y con energía
+   IDEA: marcador de pista: cifras condensadas grandes sobre azul noche, líneas de pista
+   COLOUR: azul noche y azul pista, blanco, acento lima de pelota
+   TYPE: Barlow Condensed (títulos y cifras, estilo marcador) + Manrope (texto)
+   LAYOUT: cabecera de marca, pestañas con icono e indicador deslizante, tarjetas en una columna */
 :root{color-scheme:light dark;
-  --bg:light-dark(#f3f6fb,#0b1424);--card:light-dark(#fff,#13203a);--ink:light-dark(#0e1a2e,#e8eef8);
-  --muted:light-dark(#5a6a82,#93a3bd);--line:light-dark(#dbe3ef,#24365a);--court:#1f4fb8;--court2:#163c8f;
-  --ball:#c9f03c;--ok:light-dark(#1d7a46,#5fd08f);--bad:light-dark(#b3261e,#ff8a80)}
+  --bg:light-dark(#eef2f8,#070d1a);--card:light-dark(#ffffff,#0f1a30);--ink:light-dark(#0b1630,#eaf0fa);
+  --muted:light-dark(#5b6b86,#8fa0bd);--line:light-dark(#dde4ef,#1e2d4d);--court:#1e4fd0;--court2:#0b1f52;--night:#081433;
+  --ball:#cdf24a;--ok:light-dark(#157a45,#5ad28e);--bad:light-dark(#b42318,#ff8b7e);
+  --shadow:light-dark(0 1px 2px rgba(11,22,48,.05),0 1px 2px rgba(0,0,0,.4));
+  --disp:"Barlow Condensed",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0}
-.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);line-height:1.02;margin:0;letter-spacing:.2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
 button,input,select{font:inherit;font-size:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{background:linear-gradient(160deg,var(--court),var(--court2));color:#fff;position:relative;overflow:hidden}
-header::after{content:"";position:absolute;inset:14px;border:2px solid rgba(255,255,255,.28);border-radius:4px;pointer-events:none}
-header::before{content:"";position:absolute;left:50%;top:14px;bottom:14px;border-left:2px solid rgba(255,255,255,.28)}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 16px;position:relative;z-index:1}
-.brand{display:flex;align-items:center;gap:10px}
-.ball{width:26px;height:26px;border-radius:50%;background:var(--ball);box-shadow:inset -4px -4px 0 rgba(0,0,0,.12)}
-.brand h1{font-size:28px;font-weight:800;letter-spacing:.5px}
-.brand small{opacity:.8;font-size:13px}
-.me{display:flex;gap:8px;align-items:center;font-size:14px}
-nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav .wrap{display:flex;gap:4px;overflow-x:auto}
-nav button{border:0;background:none;color:var(--muted);padding:14px 12px;cursor:pointer;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;min-height:48px}
-nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--court)}
-main{padding:20px 0 60px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
-.card h2{font-size:22px;margin-bottom:10px}.card h3{font-size:17px;margin-bottom:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+header{background:radial-gradient(120% 140% at 85% -20%,#2a63f0 0,var(--court2) 45%,var(--night) 100%);color:#fff;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:16px;border:1.5px solid rgba(255,255,255,.18);border-radius:3px;pointer-events:none}
+header::before{content:"";position:absolute;left:62%;top:16px;bottom:16px;border-left:1.5px solid rgba(255,255,255,.18)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:34px 20px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:14px}
+.ball{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ecffa0,var(--ball) 55%,#a5c92a);box-shadow:0 0 0 4px rgba(205,242,74,.15),0 6px 18px rgba(205,242,74,.35);flex:none}
+.brand h1{font:italic 800 clamp(38px,6vw,50px)/.9 var(--disp);letter-spacing:1.5px}
+.brand small{display:block;opacity:.75;font-size:13px;font-weight:500;margin-top:4px;letter-spacing:.3px}
+.me{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.me .btn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35)}
+nav{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+.tab{flex:none;position:relative;display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--muted);padding:15px 14px 16px;cursor:pointer;font-weight:700;font-size:15px;white-space:nowrap;min-height:54px;border-radius:10px 10px 0 0;transition:color .2s,background .2s}
+.tab svg{width:19px;height:19px;flex:none;transition:transform .25s}
+.tab:hover{color:var(--ink);background:color-mix(in srgb,var(--court) 7%,transparent)}
+.tab:hover svg{transform:translateY(-2px)}
+.tab[aria-selected=true]{color:var(--ink)}
+.tab[aria-selected=true] svg{color:var(--court)}
+.tab .badge{min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--bad);color:#fff;font:800 11px/19px Manrope,sans-serif;text-align:center}
+.tab .badge:empty{display:none}
+@media(max-width:600px){header::before{display:none}.hd{padding:26px 18px}.brand small{max-width:190px}.tab{padding:13px 11px 14px;font-size:14px}}
+#ind{position:absolute;bottom:0;left:0;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,var(--court),#5b8cff);transition:transform .35s cubic-bezier(.3,.9,.3,1),width .35s cubic-bezier(.3,.9,.3,1);pointer-events:none}
+main{padding:24px 0 70px}
+#view.entra{animation:entra .35s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h2{font-size:30px;font-weight:700;margin-bottom:10px}.card h3{font-size:22px;font-weight:700;margin-bottom:6px}
+h2.sec{font-size:30px;font-weight:700;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
-label{display:grid;gap:4px;font-size:14px;color:var(--muted);flex:1 1 180px}
-input,select{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
-.btn{border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600;background:var(--court);color:#fff}
+label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--muted);flex:1 1 180px}
+input,select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px;width:100%;font-weight:500}
+.btn{border:0;border-radius:10px;padding:10px 18px;min-height:46px;cursor:pointer;font-weight:700;background:var(--court);color:#fff;transition:transform .12s,filter .2s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
 .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.lime{background:var(--ball);color:#132000}
-.btn:disabled{opacity:.45;cursor:default}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
 .muted{color:var(--muted);font-size:14px}
-.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin-right:4px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin-right:4px}
 .slots{display:flex;flex-wrap:wrap;gap:8px}
-.slots button{min-width:84px}
-.slots button[aria-pressed=true]{background:var(--ball);color:#132000}
+.slots button{min-width:86px;font:700 19px var(--disp)}
+.slots button[aria-pressed=true]{background:var(--ball);color:#132000;border-color:var(--ball)}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font:700 13px Manrope,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:20;max-width:90vw}
+tbody tr{transition:background .15s}tbody tr:hover{background:color-mix(in srgb,var(--court) 5%,transparent)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:13px 20px;border-radius:12px;z-index:20;max-width:90vw;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .err{color:var(--bad)}.ok{color:var(--ok)}
-.auth{max-width:420px;margin:30px auto}
-.side{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:8px 0}
+.auth{max-width:440px;margin:30px auto}
+.side{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:10px 0}
 .side div:last-child{text-align:right}
-.vs{font-family:Archivo;font-weight:800;color:var(--muted)}
-.lvl{display:inline-block;font:700 12px Archivo,sans-serif;background:var(--ball);color:#132000;border-radius:6px;padding:1px 6px;margin-left:4px}
+.side>div{line-height:2.1}
+.vs{font:italic 800 22px var(--disp);color:var(--muted)}
+.lvl{display:inline-block;font:700 14px/1.3 var(--disp);background:var(--ball);color:#132000;border-radius:6px;padding:0 6px;margin-left:5px}
+.var{display:inline-block;font:700 14px/1.3 var(--disp);border-radius:6px;padding:0 6px;margin-left:4px}
+.var.up{color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent)}
+.var.down{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
 tr.sube td:first-child{box-shadow:inset 4px 0 0 var(--ok)}tr.baja td:first-child{box-shadow:inset 4px 0 0 var(--bad)}
-tr.yo td{font-weight:700}
-.big{font:800 clamp(34px,7vw,52px)/1 Archivo,sans-serif}
-.kpis{display:flex;flex-wrap:wrap;gap:18px;margin:8px 0}
-.kpis div{min-width:110px}.kpis small{display:block;color:var(--muted);font-size:13px}
-.leyenda{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+tr.yo td{font-weight:800}
+.big{font:800 clamp(44px,8vw,64px)/.95 var(--disp)}
+.kpis{display:flex;flex-wrap:wrap;gap:26px;margin:10px 0}
+.kpis div{min-width:110px}.kpis small{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:2px}
+.kpis b{font:700 22px/1.1 var(--disp)}
+.leyenda{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:10px}
 .leyenda span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--ok)}
 .leyenda span.b::before{background:var(--bad)}
 .leyenda span.nota::before{display:none}
 .tablewrap{overflow-x:auto}
-.ladot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--court);color:#fff;font:800 12px Archivo,sans-serif;margin-right:6px;vertical-align:1px}
+.ladot{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--court);color:#fff;font:800 14px var(--disp);margin-right:7px;vertical-align:1px}
 .ladot.b{background:var(--ink);color:var(--bg)}
-.side>div{line-height:2}
+.formula{font:700 clamp(22px,4vw,30px)/1.15 var(--disp);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.factores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:10px}
+.factores div{border-left:3px solid var(--court);padding:4px 0 4px 12px}
+.factores b{font:700 19px var(--disp);display:block}
+.hist td{font-size:14px}
 </style>
 <header><div class="hd wrap">
-  <div class="brand"><span class="ball" aria-hidden="true"></span><div><h1>NIVELA</h1><small>Pádel y tenis · ligas y ranking</small></div></div>
+  <div class="brand"><span class="ball" aria-hidden="true"></span><div><h1>NIVELA</h1><small>Pádel y tenis · ligas, divisiones y ranking</small></div></div>
   <div class="me" id="me"></div>
 </div></header>
-<nav id="nav" hidden><div class="wrap" role="tablist">
-  <button role="tab" data-tab="inicio">Inicio</button>
-  <button role="tab" data-tab="reservar">Reservar pista</button>
-  <button role="tab" data-tab="partidos">Partidos</button>
-  <button role="tab" data-tab="division">Mi división</button>
-  <button role="tab" data-tab="ligas">Ligas</button>
-  <button role="tab" data-tab="ranking">Ranking</button>
-  <button role="tab" data-tab="perfil">Perfil</button>
+<nav id="nav" hidden><div class="wrap" role="tablist" aria-label="Secciones">
+  <button class="tab" role="tab" data-tab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Inicio<span class="badge" id="b-inicio"></span></button>
+  <button class="tab" role="tab" data-tab="reservar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 14v4M10 16h4"/></svg>Reservar</button>
+  <button class="tab" role="tab" data-tab="partidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg>Partidos<span class="badge" id="b-partidos"></span></button>
+  <button class="tab" role="tab" data-tab="division"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Mi división</button>
+  <button class="tab" role="tab" data-tab="ligas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg>Ligas</button>
+  <button class="tab" role="tab" data-tab="ranking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Ranking</button>
+  <button class="tab" role="tab" data-tab="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil</button>
+  <span id="ind" aria-hidden="true"></span>
 </div></nav>
 <main><div class="wrap" id="view"><p class="muted">Cargando…</p></div></main>
 <div class="toast" id="toast" hidden></div>
@@ -142,7 +170,9 @@ async function entrar(){
   if(!S.yo){ $("nav").hidden=true; return pintarFicha(); }
   await sb.rpc("actualizar_divisiones");          // cierra periodos terminados: ascensos y descensos
   await cargarContexto();
-  $("nav").hidden=false; ir(S.tab);
+  $("nav").hidden=false;
+  const h=location.hash.slice(1); ir(NOMBRES.includes(h)?h:S.tab);
+  requestAnimationFrame(moverIndicador); if(document.fonts) document.fonts.ready.then(moverIndicador);
 }
 /* Mi división actual en cada deporte (con sus miembros) y mis ligas */
 async function cargarContexto(){
@@ -188,10 +218,39 @@ function pintarFicha(){
 }
 
 /* ===== Navegación ===== */
-document.querySelectorAll("nav [data-tab]").forEach(b => b.onclick = () => { if(b.dataset.tab==="ligas") S.liga=null; ir(b.dataset.tab); });
+const TABS = [...document.querySelectorAll("nav [data-tab]")];
+const NOMBRES = TABS.map(b=>b.dataset.tab);
+TABS.forEach((b,i) => {
+  b.onclick = () => { if(b.dataset.tab==="ligas") S.liga=null; ir(b.dataset.tab); };
+  b.onkeydown = e => {               // flechas, Inicio y Fin para moverse entre pestañas
+    const k = {ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:TABS.length-1}[e.key];
+    if(k===undefined) return; e.preventDefault();
+    const t = TABS[(k+TABS.length)%TABS.length]; t.focus(); t.click();
+  };
+});
+function moverIndicador(){
+  const b = TABS.find(x=>x.dataset.tab===S.tab), ind=$("ind"); if(!b||!ind) return;
+  ind.style.width = b.offsetWidth+"px"; ind.style.transform = `translateX(${b.offsetLeft}px)`;
+}
+window.addEventListener("resize", moverIndicador);
+window.addEventListener("hashchange", () => { const t=location.hash.slice(1); if(S.yo && NOMBRES.includes(t) && t!==S.tab) ir(t); });
+async function avisos(){                // números rojos en las pestañas
+  const mios = await q(sb.from("juega").select("id_partido").eq("id_usuario",S.yo.id_usuario));
+  const ids = mios.map(m=>m.id_partido);
+  const pend = ids.length ? (await q(sb.from("reserva").select("id_partido").in("id_partido",ids).lt("fecha",hoy()).is("resultado",null))).length : 0;
+  $("b-inicio").textContent = pend || "";
+  const abiertos = await q(sb.from("reserva").select("pista!inner(deporte), juega(id_usuario)").gte("fecha",hoy()).eq("pista.deporte",S.dep));
+  const n = abiertos.filter(p=>p.juega.length<PLAZAS[S.dep] && !p.juega.some(j=>j.id_usuario===S.yo.id_usuario)).length;
+  $("b-partidos").textContent = n || "";
+}
 function ir(t){
-  S.tab=t; document.querySelectorAll("nav [data-tab]").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===t));
+  if(!NOMBRES.includes(t)) t="inicio";
+  S.tab=t; TABS.forEach(b=>{ const on=b.dataset.tab===t; b.setAttribute("aria-selected", on); b.tabIndex = on?0:-1; if(on) b.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"}); });
+  moverIndicador();
+  if(location.hash.slice(1)!==t) history.replaceState(null,"","#"+t);
+  const v=$("view"); v.classList.remove("entra"); void v.offsetWidth; v.classList.add("entra");
   $("view").innerHTML = `<p class="muted">Cargando…</p>`;
+  avisos().catch(()=>{});
   ({inicio, reservar, partidos, division, ligas, ranking, perfil})[t]().catch(e=>{ $("view").innerHTML=`<p class="err">${esc(e.message||e)}</p>`; });
 }
 const selDep = () => `<label style="flex:0 1 160px">Deporte<select id="dep">${Object.entries(DEP).map(([k,v])=>`<option value="${k}"${k===S.dep?" selected":""}>${v}</option>`).join("")}</select></label>`;
@@ -199,12 +258,13 @@ const bindDep = fn => { $("dep").onchange = e => { S.dep=e.target.value; fn(); }
 function retar(tipo, rival){ S.res = {tipo, rival}; ir("reservar"); }
 
 /* ===== Partidos (reserva + partido fusionados) ===== */
-const SEL_PARTIDO = "*, pista(nombre,deporte,club(nombre)), juega(id_usuario,lado,usuario(nombre,apellidos,perfil_deportivo(deporte,nivel)))";
+const SEL_PARTIDO = "*, pista(nombre,deporte,club(nombre)), juega(id_usuario,lado,variacion_nivel,usuario(nombre,apellidos,perfil_deportivo(deporte,nivel)))";
 function ganador(res){
   if(!res) return null; let a=0,b=0;
   for(const s of res.match(/\d+\s*-\s*\d+/g)||[]){ const [x,y]=s.split("-").map(n=>+n); if(x>y)a++; else if(y>x)b++; }
   return a===b ? null : (a>b?"A":"B");
 }
+const varN = v => v==null ? "" : `<span class="var ${v>=0?"up":"down"}" title="Variación de nivel en este partido">${v>0?"+":v<0?"−":""}${nv(Math.abs(v))}</span>`;
 const nivelDe = (u, dep) => (u?.perfil_deportivo||[]).find(p=>p.deporte===dep)?.nivel;
 /* ¿Puedo apuntarme? Partidos de división: solo jugadores de mi división. De liga: solo inscritos. */
 function puedoUnirme(p){
@@ -219,7 +279,7 @@ function etiquetaTipo(p){
 function tarjetaPartido(p){
   const dep = p.pista.deporte;
   const marca = L => `<span class="ladot ${L.toLowerCase()}" title="Lado ${L}">${L}</span>`;
-  const lado = L => p.juega.filter(j=>j.lado===L).map(j=>`${marca(L)}${esc(nom(j.usuario))}<span class="lvl">${nv(nivelDe(j.usuario,dep))}</span>`).join("<br>") || `${marca(L)}<span class="muted">Hueco libre</span>`;
+  const lado = L => p.juega.filter(j=>j.lado===L).map(j=>`${marca(L)}${esc(nom(j.usuario))}<span class="lvl">${nv(nivelDe(j.usuario,dep))}</span>${varN(j.variacion_nivel)}`).join("<br>") || `${marca(L)}<span class="muted">Hueco libre</span>`;
   const soy = p.juega.find(j=>j.id_usuario===S.yo.id_usuario);
   const completo = p.juega.length >= PLAZAS[dep];
   const porLado = PLAZAS[dep]/2;
@@ -268,8 +328,8 @@ async function inicio(){
   $("view").innerHTML = `<div class="card"><h2>Hola, ${esc(S.yo.nombre)}</h2><div class="kpis">${kp}</div>
     <p class="muted">${prox.length?`Tienes ${prox.length} partido${prox.length>1?"s":""} por jugar.`:"No tienes partidos próximos."} ${S.ctx.ligas.size?`Estás en ${[...S.ctx.ligas].map(esc).join(", ")}.`:"Todavía no estás en ninguna liga."}</p>
     <div class="row"><button class="btn lime" id="go-res">Reservar pista</button><button class="btn alt" id="go-div">Ver mi división</button><button class="btn alt" id="go-par">Buscar partido abierto</button></div></div>
-    ${pendientes.length?`<h2 style="margin:18px 0 10px">Falta apuntar el resultado</h2>${pendientes.map(tarjetaPartido).join("")}`:""}
-    <h2 style="margin:18px 0 10px">Mis próximos partidos</h2>${prox.map(tarjetaPartido).join("")||`<p class="muted">Reserva una pista o únete a un partido abierto.</p>`}`;
+    ${pendientes.length?`<h2 class="sec">Falta apuntar el resultado</h2>${pendientes.map(tarjetaPartido).join("")}`:""}
+    <h2 class="sec">Mis próximos partidos</h2>${prox.map(tarjetaPartido).join("")||`<p class="muted">Reserva una pista o únete a un partido abierto.</p>`}`;
   $("go-res").onclick=()=>ir("reservar"); $("go-par").onclick=()=>ir("partidos"); $("go-div").onclick=()=>ir("division");
   bindPartidos(inicio);
 }
@@ -331,9 +391,9 @@ async function partidos(){
   const abiertos = delDep.filter(p=>p.juega.length<PLAZAS[S.dep]), completos = delDep.filter(p=>p.juega.length>=PLAZAS[S.dep]);
   const pasados = (await q(sb.from("reserva").select(SEL_PARTIDO).lt("fecha",hoy()).order("fecha",{ascending:false}).limit(20))).filter(p=>p.pista.deporte===S.dep);
   $("view").innerHTML = `<div class="card"><div class="row">${selDep()}</div></div>
-    <h2 style="margin:6px 0 10px">Con plazas libres</h2>${abiertos.map(tarjetaPartido).join("")||`<p class="muted">No hay partidos abiertos. Reserva tú uno.</p>`}
-    <h2 style="margin:18px 0 10px">Completos</h2>${completos.map(tarjetaPartido).join("")||`<p class="muted">Ninguno.</p>`}
-    <h2 style="margin:18px 0 10px">Jugados</h2>${pasados.map(tarjetaPartido).join("")||`<p class="muted">Todavía no hay partidos jugados.</p>`}`;
+    <h2 class="sec">Con plazas libres</h2>${abiertos.map(tarjetaPartido).join("")||`<p class="muted">No hay partidos abiertos. Reserva tú uno.</p>`}
+    <h2 class="sec">Completos</h2>${completos.map(tarjetaPartido).join("")||`<p class="muted">Ninguno.</p>`}
+    <h2 class="sec">Jugados</h2>${pasados.map(tarjetaPartido).join("")||`<p class="muted">Todavía no hay partidos jugados.</p>`}`;
   bindDep(partidos); bindPartidos(partidos);
 }
 
@@ -369,7 +429,7 @@ async function division(){
     <p class="muted">${estado?"Con la clasificación actual, "+estado+". ":""}Al terminar el periodo suben los ${asc} primeros${desc?` y bajan los ${desc} últimos`:""}. Cuentan los partidos marcados como «Mi división» en los que todos los jugadores son de esta división.</p>
     ${tablaClasif(filas,{asc,desc,nivel:true,retarTipo:"División"})}
     <div class="leyenda">${asc?"<span>Ascenso</span>":""}${desc?'<span class="b">Descenso</span>':""}<span class="nota">PJ jugados · PG ganados · PP perdidos · Juegos: diferencia</span></div></div>
-    <h2 style="margin:18px 0 10px">Próximos partidos de la división</h2>${prox.map(tarjetaPartido).join("")||`<p class="muted">No hay ninguno. Reta a alguien desde la clasificación.</p>`}
+    <h2 class="sec">Próximos partidos de la división</h2>${prox.map(tarjetaPartido).join("")||`<p class="muted">No hay ninguno. Reta a alguien desde la clasificación.</p>`}
     ${histDep.length?`<div class="card"><h3>Periodos anteriores</h3><table><tbody>${histDep.map(h=>`<tr><td>${fCorta(h.fecha_inicio)} – ${fCorta(h.fecha_fin)}</td><td>División ${esc(h.division.nombre)}</td><td class="n">${h.posicion_final?h.posicion_final+"º":"—"}</td></tr>`).join("")}</tbody></table></div>`:""}`;
   bindDep(division); bindPartidos(division);
   document.querySelectorAll("[data-retar]").forEach(b=>b.onclick=()=>retar("División",+b.dataset.retar));
@@ -378,7 +438,7 @@ async function division(){
 async function ligas(){
   if(S.liga) return ligaDetalle(S.liga);
   const ls = await q(sb.from("liga").select("*, club(nombre), participa(id_usuario), liga_temporada(temporada(nombre,fecha_inicio,fecha_fin,precio,puntos_victoria))").order("nombre"));
-  $("view").innerHTML = `<h2 style="margin-bottom:10px">Ligas</h2><div class="grid">${ls.map(l=>{
+  $("view").innerHTML = `<h2 class="sec" style="margin-top:0">Ligas</h2><div class="grid">${ls.map(l=>{
       const dentro = l.participa.some(p=>p.id_usuario===S.yo.id_usuario), t=l.liga_temporada[0]?.temporada;
       return `<div class="card"><h3>${esc(l.nombre)}</h3><p class="muted">${esc(l.club.nombre)} · ${esc(l.formato||"")} · ${esc(l.genero||"")} · nivel ${nv(l.nivel_min)}–${nv(l.nivel_max)}</p>
         ${t?`<p class="muted">${esc(t.nombre)}: ${fFecha(t.fecha_inicio)} – ${fFecha(t.fecha_fin)} · ${esc(t.precio)} €</p>`:""}
@@ -416,8 +476,8 @@ async function ligaDetalle(id){
     <h3 style="margin-top:16px">Clasificación</h3>
     ${filas.length?tablaClasif(filas,{retarTipo:dentro?tipo:null}):`<p class="muted">Todavía no hay nadie inscrito.</p>`}
     <p class="muted">Cuentan los partidos reservados como «${esc(tipo)}» en los que todos los jugadores están inscritos en la liga.</p></div>
-    <h2 style="margin:18px 0 10px">Próximos partidos de la liga</h2>${prox.map(tarjetaPartido).join("")||`<p class="muted">No hay ninguno${dentro?". Reta a alguien desde la clasificación.":"."}</p>`}
-    <h2 style="margin:18px 0 10px">Últimos resultados</h2>${jugados.map(tarjetaPartido).join("")||`<p class="muted">Todavía no hay resultados.</p>`}`;
+    <h2 class="sec">Próximos partidos de la liga</h2>${prox.map(tarjetaPartido).join("")||`<p class="muted">No hay ninguno${dentro?". Reta a alguien desde la clasificación.":"."}</p>`}
+    <h2 class="sec">Últimos resultados</h2>${jugados.map(tarjetaPartido).join("")||`<p class="muted">Todavía no hay resultados.</p>`}`;
   $("volver").onclick=()=>{ S.liga=null; ligas(); };
   bindInscripcion(ligas); bindPartidos(ligas);
   document.querySelectorAll("[data-retar]").forEach(b=>b.onclick=()=>retar(tipo,+b.dataset.retar));
@@ -427,18 +487,47 @@ async function ranking(){
   const filas = await q(sb.from("perfil_deportivo").select("nivel, id_usuario, usuario(nombre,apellidos)").eq("deporte",S.dep).order("nivel",{ascending:false}));
   const jug = await q(sb.from("reserva").select("pista!inner(deporte), juega(id_usuario)").not("resultado","is",null).eq("pista.deporte",S.dep));
   const pj = {}; for(const p of jug) for(const j of p.juega) pj[j.id_usuario]=(pj[j.id_usuario]||0)+1;
+  const yo = filas.find(f=>f.id_usuario===S.yo.id_usuario);
   $("view").innerHTML = `<div class="card"><div class="row" style="justify-content:space-between"><h2>Ranking por nivel</h2>${selDep()}</div>
-    <p class="muted">Todos empiezan en 2,00. Cada resultado sube el nivel de quien gana y baja el de quien pierde: más cuanto más fuerte era el rival y más en los 10 primeros partidos.</p>
     <div class="tablewrap"><table><thead><tr><th class="n">#</th><th>Jugador</th><th class="n">Partidos</th><th class="n">Nivel</th></tr></thead><tbody>
     ${filas.map((f,i)=>`<tr class="${f.id_usuario===S.yo.id_usuario?"yo":""}"><td class="n">${i+1}</td><td>${esc(nom(f.usuario))}</td><td class="n">${pj[f.id_usuario]||0}</td><td class="n"><span class="lvl">${nv(f.nivel)}</span></td></tr>`).join("")}
-    </tbody></table></div></div>`;
+    </tbody></table></div></div>
+    <div class="card"><h2>Cómo se calcula el nivel</h2>
+      <p class="muted">Cada jugador gana o pierde nivel por separado en cada partido. Todos empiezan en 2,00 y el nivel va de 0 a 7.</p>
+      <div class="formula">Variación = K × Margen × (Resultado − Esperado)</div>
+      <div class="factores">
+        <div><b>Resultado</b>1 si ganas, 0 si pierdes.</div>
+        <div><b>Esperado</b>Tu probabilidad de ganar según tu nivel frente a la media de tus rivales: 1 / (1 + 10<sup>(rivales − tú) / 1,5</sup>).</div>
+        <div><b>Margen</b>De ×1 a ×2 según la diferencia de juegos: 1 + diferencia / 12 (máximo 12).</div>
+        <div><b>K</b>0,25 en tus 10 primeros partidos y 0,12 después.</div>
+      </div>
+      <h3 style="margin-top:20px">Pruébalo</h3>
+      <div class="row">
+        <label style="flex:0 1 130px">Tu nivel<input type="number" id="s-yo" step="0.25" min="0" max="7" value="${yo?(+yo.nivel).toFixed(2):"2.00"}"></label>
+        <label style="flex:0 1 160px">Nivel de los rivales<input type="number" id="s-riv" step="0.25" min="0" max="7" value="${yo?(+yo.nivel+1).toFixed(2):"3.00"}"></label>
+        <label style="flex:0 1 170px">Resultado<input id="s-res" value="6-4 6-3"></label>
+        <label style="flex:0 1 150px">Partidos jugados<input type="number" id="s-pj" min="0" value="${yo?pj[S.yo.id_usuario]||0:0}"></label>
+      </div>
+      <div class="kpis" id="s-out"></div>
+    </div>`;
   bindDep(ranking);
+  const sim = () => {
+    const yoN=+$("s-yo").value, riv=+$("s-riv").value, res=$("s-res").value, k=+$("s-pj").value<10?0.25:0.12;
+    const m=(res.match(/\d+\s*-\s*\d+/g)||[]).reduce((t,x)=>{const [a,b]=x.split("-").map(Number);return t+a-b;},0);
+    const margen=1+Math.min(Math.abs(m),12)/12, e=1/(1+10**((riv-yoN)/1.5));
+    const gana=k*margen*(1-e), pierde=k*margen*(0-e);
+    $("s-out").innerHTML = `<div><small>Probabilidad de ganar</small><b>${Math.round(e*100)} %</b></div><div><small>Margen</small><b>×${margen.toFixed(2).replace(".",",")}</b></div>
+      <div><small>Si ganas</small><span class="big ok">+${nv(gana)}</span></div><div><small>Si pierdes</small><span class="big err">−${nv(-pierde)}</span></div>`;
+  };
+  ["s-yo","s-riv","s-res","s-pj"].forEach(id=>$(id).oninput=sim); sim();
 }
 
 async function perfil(){
   const perfs = await q(sb.from("perfil_deportivo").select("*").eq("id_usuario",S.yo.id_usuario));
   const P = perfs.find(p=>p.deporte===S.dep) || {};
   const u = S.yo;
+  const hist = (await q(sb.from("juega").select("lado,variacion_nivel,reserva!inner(fecha,tipo,resultado,pista!inner(deporte))").eq("id_usuario",u.id_usuario).not("variacion_nivel","is",null).eq("reserva.pista.deporte",S.dep)))
+    .sort((a,b)=>b.reserva.fecha.localeCompare(a.reserva.fecha)).slice(0,10);
   $("view").innerHTML = `<div class="card"><h2>Mis datos</h2><form id="fu" class="row">
       <label>Nombre<input id="un" value="${esc(u.nombre)}" required></label><label>Apellidos<input id="ua" value="${esc(u.apellidos)}" required></label>
       <label>Teléfono<input id="ut" value="${esc(u.telefono)}"></label><label>Fecha de nacimiento<input type="date" id="ud" value="${esc(u.fecha_nacimiento)}"></label>
@@ -446,7 +535,8 @@ async function perfil(){
     <div class="card"><div class="row" style="justify-content:space-between"><h2>Perfil deportivo</h2>${selDep()}</div>
       <div class="kpis"><div><small>Nivel de ${DEP[S.dep].toLowerCase()}</small><span class="big">${nv(P.nivel)}</span></div>
         <div><small>División</small><b>${S.ctx.div[S.dep]?esc(S.ctx.div[S.dep].division.nombre):"—"}</b></div></div>
-      <p class="muted">El nivel no se edita: lo calculan tus resultados.</p>
+      <p class="muted">El nivel no se edita: lo calculan tus resultados. Mira cómo en la pestaña Ranking.</p>
+      ${hist.length?`<h3 style="margin-top:16px">Últimos cambios de nivel</h3><table class="hist"><tbody>${hist.map(h=>`<tr><td>${fFecha(h.reserva.fecha)}</td><td>${esc(h.reserva.tipo||"Abierto")}</td><td>${esc(h.reserva.resultado)} · lado ${h.lado}</td><td class="n">${varN(h.variacion_nivel)}</td></tr>`).join("")}</tbody></table>`:""}
       ${P.id_perfil?`<form id="fp" class="row">
       <label>Posición preferida<select id="pp">${["","Drive","Revés","Indiferente"].map(o=>`<option${o===(P.posicion_preferida||"")?" selected":""}>${o}</option>`).join("")}</select></label>
       <label>Categoría<select id="pg">${["","Femenino","Masculino","Mixto"].map(o=>`<option${o===(P.genero||"")?" selected":""}>${o}</option>`).join("")}</select></label>
